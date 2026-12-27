@@ -1,10 +1,10 @@
 # Azim Pathan
 
-Personal site, resume, and open-source projects: https://azimkhan20002-cmd.github.io/
+Personal website and live resume for Azim Pathan, Financial Analyst at NextEra Energy (Capital Planning and Portfolio Finance).
 
-## Projects
+Live site: https://azimkhan20002-cmd.github.io/
 
-- **Excel 3D:** [Live demo](https://azimkhan20002-cmd.github.io/excel-3d/) | [Architecture walkthrough](https://claude.ai/artifact/7kWphSzAoCdku7uyiS9Aw4) | [Source](https://github.com/azimkhan20002-cmd/excel-3d)
-- **What Does a Thought Cost?:** [Live simulator](https://what-does-a-thought-cost.vercel.app/) | [Source](https://github.com/azimkhan20002-cmd/what-does-a-thought-cost)
-- **JobFlow OS:** [Live demo](https://azimkhan20002-cmd.github.io/jobflow/) | [Source](https://github.com/azimkhan20002-cmd/jobflow)
-- **Hermes G2:** [Source](https://github.com/azimkhan20002-cmd/hermes-g2)
+## Highlights
+- Zero external frameworks or build tools; plain static HTML and CSS.
+- Uncropped 3:2 previews of open-source projects (Excel 3D, What Does a Thought Cost?, JobFlow OS, and Hermes G2).
+- Recruiter-ready `@media print` stylesheet for exporting a clean black-and-white PDF resume without private phone or street address details.
