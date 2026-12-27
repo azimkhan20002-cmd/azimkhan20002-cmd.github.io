@@ -1,12 +1,10 @@
-# Azim Pathan | Finance, Analytics & AI Systems
+# Azim Pathan
 
-Live interactive portfolio, visual resume, and open-source project hub hosted on GitHub Pages:
+Personal site, resume, and open-source projects: https://azimkhan20002-cmd.github.io/
 
-**Live Site:** https://azimkhan20002-cmd.github.io/
+## Projects
 
-## Featured Open-Source Projects
-
-- **Excel 3D:** [Live Demo](https://azimkhan20002-cmd.github.io/excel-3d/) | [Repository](https://github.com/azimkhan20002-cmd/excel-3d)
-- **JobFlow OS:** [Live Demo](https://azimkhan20002-cmd.github.io/jobflow/) | [Repository](https://github.com/azimkhan20002-cmd/jobflow)
-- **What Does a Thought Cost?:** [Live Simulator](https://what-does-a-thought-cost.vercel.app/) | [Repository](https://github.com/azimkhan20002-cmd/what-does-a-thought-cost)
-- **Hermes G2:** [Repository](https://github.com/azimkhan20002-cmd/hermes-g2)
+- **Excel 3D:** [Live demo](https://azimkhan20002-cmd.github.io/excel-3d/) | [Architecture walkthrough](https://claude.ai/artifact/7kWphSzAoCdku7uyiS9Aw4) | [Source](https://github.com/azimkhan20002-cmd/excel-3d)
+- **What Does a Thought Cost?:** [Live simulator](https://what-does-a-thought-cost.vercel.app/) | [Source](https://github.com/azimkhan20002-cmd/what-does-a-thought-cost)
+- **JobFlow OS:** [Live demo](https://azimkhan20002-cmd.github.io/jobflow/) | [Source](https://github.com/azimkhan20002-cmd/jobflow)
+- **Hermes G2:** [Source](https://github.com/azimkhan20002-cmd/hermes-g2)
