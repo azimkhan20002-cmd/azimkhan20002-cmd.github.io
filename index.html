@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azim Pathan | Finance, Analytics &amp; AI Systems</title>
+  <meta name="description" content="Azim Pathan: Portfolio finance, capital allocation, and production AI automation. Interactive visual resume, live projects, and grounded Q&amp;A." />
+  <meta property="og:title" content="Azim Pathan | Finance, Analytics &amp; AI Systems" />
+  <meta property="og:description" content="Portfolio finance, capital allocation, and open-source AI tools including Excel 3D, JobFlow OS, and What Does a Thought Cost?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://azimkhan20002-cmd.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C10'/%3E%3Ctext x='6' y='22' font-family='system-ui,sans-serif' font-weight='800' font-size='15' fill='%23F5C542'%3EAP.%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080A0E;
+      --bg-card: #0F1219;
+      --bg-card-hover: #141822;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F6FA;
+      --text-muted: #9AA3B5;
+      --text-soft: #6E778A;
+      --gold: #F5C542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --teal: #2DD4BF;
+      --teal-dim: rgba(45, 212, 191, 0.13);
+      --indigo: #818CF8;
+      --radius: 16px;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        radial-gradient(circle at 18% 8%, rgba(245,197,66,0.07), transparent 40%),
+        radial-gradient(circle at 82% 14%, rgba(45,212,191,0.06), transparent 42%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Nav */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 10, 14, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand .mark { color: var(--gold); font-size: 1.15rem; }
+    .brand .name { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+    .btn-gold {
+      background: var(--gold);
+      color: #0B0D12;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: #FAD15B; }
+    .btn-teal {
+      background: var(--teal-dim);
+      color: var(--teal);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+    .btn-teal:hover { background: rgba(45, 212, 191, 0.22); }
+    .btn-outline-gold {
+      color: var(--gold);
+      border-color: rgba(245, 197, 66, 0.4);
+      background: rgba(245, 197, 66, 0.06);
+    }
+    .btn-outline-gold:hover { background: rgba(245, 197, 66, 0.14); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 42px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: rgba(45, 212, 191, 0.08);
+      color: var(--teal);
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      color: #D7DCE8;
+      margin-bottom: 16px;
+    }
+    .hero-role span { color: var(--gold); }
+    .hero-sub {
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Proof Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .proof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .proof-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .proof-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+    .proof-metric {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .metric-gold { color: var(--gold); }
+    .metric-teal { color: var(--teal); }
+    .proof-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .proof-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: #C7CFE0;
+    }
+
+    /* Projects Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .project-card:hover {
+      border-color: rgba(245, 197, 66, 0.35);
+      background: var(--bg-card-hover);
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .project-links .btn {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+
+    /* Career Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .role-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .role-company {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .role-title {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .role-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    .role-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .role-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.92rem;
+      color: #CDD4E2;
+    }
+    .role-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* Skills & Education */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .skill-box h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    /* Grounded Ambassador */
+    .ambassador-shell {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .ambassador-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .prompt-chip {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .prompt-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      color: var(--text);
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      color: var(--text);
+    }
+    .chat-form {
+      display: flex;
+      gap: 10px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #080A0E;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 28px 0 42px;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 28px; }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      header.nav, #ambassador, .hero-actions, .project-links, footer { display: none !important; }
+      .proof-card, .project-card, .role-card, .skill-box {
+        background: #FFFFFF !important;
+        border: 1px solid #D1D5DB !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      .metric-gold, .metric-teal, .role-title, .skill-box h3, .section-label { color: #111827 !important; }
+      .proof-desc, .project-desc, .role-bullets li, .hero-sub { color: #374151 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="mark">AP.</span>
+        <span class="name">Azim Pathan</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#proof">Proof</a>
+        <a href="#projects">Projects</a>
+        <a href="#career">Career</a>
+        <a href="#skills">Skills</a>
+        <a href="#ambassador">Ambassador</a>
+      </nav>
+      <a href="#ambassador" class="btn btn-outline-gold">Ask Ambassador</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pill"><span class="dot"></span> Interactive Portfolio &amp; Live Resume</span>
+        <span>West Palm Beach, FL</span>
+      </div>
+      <h1>Azim Pathan</h1>
+      <div class="hero-role">Finance, Analytics &amp; <span>AI Systems</span></div>
+      <p class="hero-sub">
+        Portfolio finance, capital allocation, and production automation built at enterprise scale.
+        Outside of corporate finance, I build open-source web and desktop tools for financial modeling, AI unit economics, and workflow automation.
+      </p>
+      <div class="hero-actions">
+        <a href="#ambassador" class="btn btn-gold">Ask My AI Ambassador</a>
+        <button type="button" class="btn btn-teal" onclick="window.print()">Print / Save Resume PDF</button>
+        <a href="https://linkedin.com/in/azimipathan" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="https://github.com/azimkhan20002-cmd" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="mailto:azimkhan20002@gmail.com" class="btn">Email</a>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Key Takeaways</div>
+          <h2>Three Verified Proof Points</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="proof-card">
+          <div>
+            <div class="proof-top"><span>Finance Ownership</span><span>01</span></div>
+            <div class="proof-metric metric-gold">$71M</div>
+            <div class="proof-title">Enterprise Portfolio &amp; Capital Planning</div>
+            <p class="proof-desc">
+              Forecasting and capital allocation across 70+ projects, 8 portfolio managers, and 5 business units at NextEra Energy. Finance lead on a $48M two-year platform investment and caught $10M+ in misallocated SAP charges.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">70+ projects</span>
+            <span class="chip">5 BUs</span>
+            <span class="chip">$48M platform</span>
+            <span class="chip">$10M+ caught</span>
+          </div>
+        </article>
+
+        <article class="proof-card">
+          <div>
+            <div class="proof-top"><span>Automation Built</span><span>02</span></div>
+            <div class="proof-metric metric-teal">30h &rarr; &lt;10m</div>
+            <div class="proof-title">Production Financial Automation</div>
+            <p class="proof-desc">
+              Built a local desktop actuals-posting app with Claude Code and GitHub Copilot that audits 100,000+ SAP rows and blocks posting unless tied to the cent. Automated a 295-row budget model in Python and ranked Top 50 company-wide in AI coding tools.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">100,000+ rows</span>
+            <span class="chip">Tied to the cent</span>
+            <span class="chip">Top 50 AI user</span>
+          </div>
+        </article>
+
+        <article class="proof-card">
+          <div>
+            <div class="proof-top"><span>Decision Analysis</span><span>03</span></div>
+            <div class="proof-metric metric-gold">$500K</div>
+            <div class="proof-title">Annual DCF Savings &amp; Revenue Audit</div>
+            <p class="proof-desc">
+              Evaluated 6 data-center consolidation options on NPV and IRR at Populus Financial Group (~$500K annual savings), uncovered $150K in missing bonus revenue across $16M volume, and engineered an SAP HANA-to-SQL pipeline at EY.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">6-option NPV/IRR</span>
+            <span class="chip">$150K found</span>
+            <span class="chip">HANA to SQL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Public Builds</div>
+          <h2>Open-Source Software &amp; Interactive Tools</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Financial Modeling &middot; Web + macOS + Windows</div>
+            <div class="project-title">Excel 3D</div>
+            <p class="project-desc">
+              Microsoft Excel reimagined in interactive 3D. Features 5 live 3D view modes (Pillars, Surface, Stacked Sheets, Data Cube, Flat 2D), linked LBO/DCF/P&amp;L models, glowing precedent and dependent formula cascades, What-If scrubbing, and Windows Excel keyboard shortcuts.
+            </p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom: 12px;">
+              <span class="chip">Zero Dependencies</span>
+              <span class="chip">27-Function Engine</span>
+              <span class="chip">Native Mac &amp; Win</span>
+            </div>
+            <div class="project-links">
+              <a href="https://azimkhan20002-cmd.github.io/excel-3d/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Live Demo</a>
+              <a href="https://github.com/azimkhan20002-cmd/excel-3d" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+              <a href="https://github.com/azimkhan20002-cmd/excel-3d/releases" target="_blank" rel="noopener noreferrer" class="btn">Desktop Downloads</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Career Ops &middot; Web + macOS + Windows</div>
+            <div class="project-title">JobFlow OS</div>
+            <p class="project-desc">
+              Local-first, zero-backend career command center with live job API discovery (Remotive, Arbeitnow, The Muse), transparent 0-100% ATS match scoring, drag-and-drop 6-stage Kanban pipeline, side-by-side role comparison, outreach templates, and a 2-minute timed mock interview studio.
+            </p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom: 12px;">
+              <span class="chip">100% Local Storage</span>
+              <span class="chip">ATS Scorer</span>
+              <span class="chip">Native Mac &amp; Win</span>
+            </div>
+            <div class="project-links">
+              <a href="https://azimkhan20002-cmd.github.io/jobflow/" target="_blank" rel="noopener noreferrer" class="btn btn-teal">Live Demo</a>
+              <a href="https://github.com/azimkhan20002-cmd/jobflow" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+              <a href="https://github.com/azimkhan20002-cmd/jobflow/releases" target="_blank" rel="noopener noreferrer" class="btn">Desktop Downloads</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-tag">AI Unit Economics &middot; Interactive Essay</div>
+            <div class="project-title">What Does a Thought Cost?</div>
+            <p class="project-desc">
+              Interactive AI unit-economics simulator translating tokens, GPU rental rates, input/output cost multipliers (1x to 8x), prompt cache hit rates, and freemium subscription tiers into live monthly P&amp;L and gross-margin models.
+            </p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom: 12px;">
+              <span class="chip">Token Economics</span>
+              <span class="chip">Prompt Caching</span>
+              <span class="chip">SaaS Margin P&amp;L</span>
+            </div>
+            <div class="project-links">
+              <a href="https://what-does-a-thought-cost.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Live Simulator</a>
+              <a href="https://github.com/azimkhan20002-cmd/what-does-a-thought-cost" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-tag">Wearable AI &middot; Even G2 Glasses</div>
+            <div class="project-title">Hermes G2</div>
+            <p class="project-desc">
+              Lightweight entry point and launcher experiment for personal AI workflows running on Even G2 smart glasses.
+            </p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom: 12px;">
+              <span class="chip">Smart Glasses</span>
+              <span class="chip">Agent Workflows</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/azimkhan20002-cmd/hermes-g2" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Experience</div>
+          <h2>Career Track Record</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-company">NextEra Energy</div>
+              <div class="role-title">Financial Analyst, Portfolio Finance &amp; Capital Planning</div>
+            </div>
+            <div class="role-meta">Dec 2025 - Present &middot; Juno Beach, FL</div>
+          </div>
+          <ul class="role-bullets">
+            <li>Plan and forecast capital allocation for a $71M technology portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units.</li>
+            <li>Built a desktop application with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless tied to the cent, reducing monthly posting from ~30 hours to under 10 minutes.</li>
+            <li>Serve as finance lead on a $48M two-year platform investment: built the cost model, reset cost-to-complete, bridged favorable variance, and sized the approved incremental funding request.</li>
+            <li>Reconcile SAP ledger detail against purchase orders and SOW terms each month, identifying $10M+ in misallocated payroll, vendor, milestone, and licensing charges.</li>
+            <li>Mapped 168 applications and portfolio budget lines into 17 proxy products for a product operating model, and automated the 295-row budget and resource-plan build in Python with zero validation errors.</li>
+            <li>Ranked in DevHub's top 50 AI coding tool users company-wide and built a 28-prompt Microsoft Copilot framework plus custom Copilot Studio finance agent.</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-company">Populus Financial Group</div>
+              <div class="role-title">Financial Analyst</div>
+            </div>
+            <div class="role-meta">Feb 2025 - Aug 2025 &middot; Irving, TX</div>
+          </div>
+          <ul class="role-bullets">
+            <li>Evaluated six data-center consolidation alternatives on an NPV and IRR basis, quantifying ~$500K in annual savings that guided the executive decision.</li>
+            <li>Diagnosed revenue leakage across ~$16M in annual transaction volume and identified $150K of missing MoneyGram bonus revenue.</li>
+            <li>Built Excel and Python revenue scenario models and automated daily spread and invoice reporting in Excel and SQL, cutting manual processing time by ~40%.</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-company">Ernst &amp; Young</div>
+              <div class="role-title">Technology Consultant</div>
+            </div>
+            <div class="role-meta">Aug 2024 - Jan 2025 &middot; Dallas, TX</div>
+          </div>
+          <ul class="role-bullets">
+            <li>Analyzed seven years of oil-and-gas price differentials across an energy client's well portfolio in Power BI.</li>
+            <li>Engineered an SAP HANA-to-SQL Server data pipeline enabling same-day reporting and led an AFE application migration to Salesforce.</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-company">InfoServe BI LLC</div>
+              <div class="role-title">Business Intelligence Reporting Analyst</div>
+            </div>
+            <div class="role-meta">Jun 2023 - Aug 2024 &middot; Dallas, TX</div>
+          </div>
+          <ul class="role-bullets">
+            <li>Supported an SAP BusinessObjects reporting environment for 790+ users and 70+ data models, building UNV/UNX universes and automated Oracle ETL/SQL distribution workflows.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Capabilities &amp; Credentials</div>
+          <h2>Skills, Certifications &amp; Education</h2>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Finance &amp; Analytics</h3>
+          <div class="chips">
+            <span class="chip">Capital Allocation</span>
+            <span class="chip">NPV / IRR / DCF</span>
+            <span class="chip">LBO &amp; Comps</span>
+            <span class="chip">Cost-to-Complete</span>
+            <span class="chip">Budgeting &amp; Forecasting</span>
+            <span class="chip">Variance Analysis</span>
+            <span class="chip">SAP S/4HANA &amp; Fiori</span>
+            <span class="chip">Fieldglass</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>AI Systems &amp; Engineering</h3>
+          <div class="chips">
+            <span class="chip">Claude Code</span>
+            <span class="chip">GitHub Copilot</span>
+            <span class="chip">Python</span>
+            <span class="chip">SQL</span>
+            <span class="chip">JavaScript / HTML / CSS</span>
+            <span class="chip">Swift (macOS)</span>
+            <span class="chip">Advanced Excel &amp; VBA</span>
+            <span class="chip">Power BI &amp; Tableau</span>
+            <span class="chip">Local LLMs (Ollama)</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Education</h3>
+          <p style="font-size: 0.92rem; color: #CDD4E2; margin-bottom: 8px;">
+            <strong>The University of Texas at Dallas</strong><br />
+            B.S. Information Technology and Systems (2020 - 2024)
+          </p>
+          <p style="font-size: 0.92rem; color: #CDD4E2;">
+            <strong>Thomas Edison State University</strong><br />
+            B.A. Liberal Studies (2024 - 2025, 4.0 GPA)
+          </p>
+        </div>
+        <div class="skill-box">
+          <h3>Certifications &amp; Leadership</h3>
+          <div class="chips" style="margin-bottom: 10px;">
+            <span class="chip">AWS Certified Cloud Practitioner</span>
+            <span class="chip">Tableau Desktop Specialist</span>
+            <span class="chip">U.S. Citizen</span>
+            <span class="chip">Hindi &amp; Urdu</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Former Vice President, Pi Kappa Phi (UT Dallas).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ambassador">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Grounded Q&amp;A</div>
+          <h2>Ask Azim's AI Ambassador</h2>
+        </div>
+      </div>
+      <div class="ambassador-shell">
+        <p class="ambassador-note">
+          Grounded strictly in Azim's verified public career profile and open-source repositories. Unverified or private topics (compensation, personal phone/address, or confidential internal data) are politely declined.
+        </p>
+        <div class="prompt-chips">
+          <button type="button" class="prompt-chip" data-q="What scale of finance work has Azim owned?">Finance scale owned</button>
+          <button type="button" class="prompt-chip" data-q="How did he build the SAP actuals automation app?">SAP automation app</button>
+          <button type="button" class="prompt-chip" data-q="Walk me through his open-source projects">Open-source projects</button>
+          <button type="button" class="prompt-chip" data-q="What is his technical and AI tool stack?">Technical &amp; AI stack</button>
+          <button type="button" class="prompt-chip" data-q="What are his salary expectations?">Test guardrail (salary)</button>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <div class="msg msg-bot">
+            Hi, I am Azim's grounded portfolio assistant. Ask me about his portfolio finance work, his enterprise SAP and Python automation builds, or his open-source tools (Excel 3D, JobFlow OS, and What Does a Thought Cost?).
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask about finance impact, AI projects, skills, or background..." autocomplete="off" />
+          <button type="submit" class="btn btn-gold">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span>Azim Pathan &middot; Finance, Analytics &amp; AI Systems</span>
+      <span>Built as a zero-backend static site hosted on GitHub Pages.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const log = document.getElementById('chat-log');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+
+      const KB = [
+        {
+          match: /salary|comp|compensation|pay|hourly|rate|expectation|phone|number|address|home|street|apt|private|sow|budget breakdown|confidential|job search|leaving|quit/i,
+          answer: "I only share verified public portfolio and career details. I cannot share compensation expectations, personal phone or address details, or confidential internal company numbers. Please reach out directly via LinkedIn (linkedin.com/in/azimipathan) or email (azimkhan20002@gmail.com)."
+        },
+        {
+          match: /sap|actual|poster|autom|30 hour|10 min|100,?000|python|295/i,
+          answer: "At NextEra Energy, Azim built a local desktop app using Claude Code and GitHub Copilot that ingests 100,000+ rows of SAP actuals, runs per-cell formula audits, and refuses to post unless every figure ties to the cent. That cut monthly posting from roughly 30 hours to under 10 minutes. He also automated a 295-row budget and resource-plan workbook in Python with zero validation errors and ranked in DevHub's top 50 AI coding tool users company-wide."
+        },
+        {
+          match: /scale|portfolio|71m|72m|48m|10m|nextera|finance|capital|forecast|reconcil/i,
+          answer: "Azim plans and forecasts capital allocation for a $71M technology portfolio spanning 70+ projects, 8 managers, and 5 business units at NextEra Energy. He served as finance lead on a $48M two-year platform investment, reconciled SAP ledgers against POs and SOWs to catch $10M+ in misallocated charges, and mapped 168 applications into 17 products for a product operating model."
+        },
+        {
+          match: /project|excel|3d|jobflow|thought|cost|github|open.?source|build|built|hermes/i,
+          answer: "Azim ships open-source tools across finance and AI: (1) Excel 3D, a zero-dependency interactive 3D spreadsheet with live LBO/DCF/P&L models, formula cascade tracing, Windows Excel shortcuts, and native Mac/Windows apps; (2) JobFlow OS, a local-first career command center with live job APIs, ATS matching, Kanban tracking, and mock interview prep; (3) What Does a Thought Cost?, an interactive AI unit-economics simulator modeling token ratios, prompt caching, GPU rental, and SaaS P&L; and (4) Hermes G2 for Even G2 smart glasses."
+        },
+        {
+          match: /populus|dcf|npv|irr|500k|ey|ernst|infoserve|holman|background|history|career|experience/i,
+          answer: "Before NextEra Energy, Azim was a Financial Analyst at Populus Financial Group (evaluated 6 data-center consolidation options via NPV/IRR for ~$500K annual savings, audited ~$16M transaction volume, found $150K in missing bonus revenue, and automated Excel/SQL reporting by ~40%), a Technology Consultant at Ernst & Young (7-year oil-and-gas price differential analytics in Power BI and an SAP HANA-to-SQL pipeline), and a BI Reporting Analyst at InfoServe BI (SAP BusinessObjects for 790+ users and 70+ data models)."
+        },
+        {
+          match: /skill|stack|tool|tech|ai|claude|copilot|sql|excel|tableau|aws|cert|education|degree|utd|dallas|tesu/i,
+          answer: "Core stack: Financial modeling (NPV/IRR, DCF, LBO, capital allocation, SAP S/4HANA, Fiori, Fieldglass), AI & automation (Claude Code, GitHub Copilot, Microsoft Copilot Studio, local LLMs via Ollama), and engineering/BI (Python, SQL, JavaScript, Swift, Advanced Excel/VBA, Power BI, Tableau). Certifications: AWS Certified Cloud Practitioner and Tableau Desktop Specialist. Education: B.S. Information Technology & Systems (UT Dallas) and B.A. Liberal Studies (Thomas Edison State University, 4.0 GPA)."
+        },
+        {
+          match: /contact|email|linkedin|reach|connect|github/i,
+          answer: "You can connect with Azim on LinkedIn at linkedin.com/in/azimipathan, inspect his public code at github.com/azimkhan20002-cmd, or email azimkhan20002@gmail.com."
+        }
+      ];
+
+      function append(text, isUser) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function respond(query) {
+        const q = query.trim();
+        if (!q) return;
+        append(q, true);
+        const hit = KB.find(item => item.match.test(q));
+        const reply = hit
+          ? hit.answer
+          : "I can answer questions strictly grounded in Azim's verified portfolio: his $71M portfolio finance work at NextEra Energy, his SAP and Python automation builds, his Populus/EY/InfoServe track record, his open-source projects (Excel 3D, JobFlow OS, What Does a Thought Cost?), or his education and certifications. Try one of the quick buttons above or email azimkhan20002@gmail.com for anything else.";
+        setTimeout(() => append(reply, false), 140);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        respond(input.value);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => respond(btn.dataset.q || btn.textContent));
+      });
+    })();
+  </script>
+</body>
+</html>
