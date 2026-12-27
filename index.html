@@ -576,16 +576,16 @@
         <article class="proof-card">
           <div>
             <div class="proof-top"><span>Finance Ownership</span><span>01</span></div>
-            <div class="proof-metric metric-gold">$71M</div>
+            <div class="proof-metric metric-gold">$72M+</div>
             <div class="proof-title">Enterprise Portfolio &amp; Capital Planning</div>
             <p class="proof-desc">
-              Forecasting and capital allocation across 70+ projects, 8 portfolio managers, and 5 business units at NextEra Energy. Finance lead on a $48M two-year platform investment and caught $10M+ in misallocated SAP charges.
+              Forecasting and capital allocation across 70+ projects, 8 portfolio managers, and 5 business units at NextEra Energy. Finance lead on a $48M two-year platform investment (reset CTC to $47.8M, bridged $2.9M variance, sized $33M approved funding) and caught $10M+ in misallocated SAP charges.
             </p>
           </div>
           <div class="chips">
             <span class="chip">70+ projects</span>
             <span class="chip">5 BUs</span>
-            <span class="chip">$48M platform</span>
+            <span class="chip">$33M approved</span>
             <span class="chip">$10M+ caught</span>
           </div>
         </article>
@@ -736,12 +736,12 @@
             <div class="role-meta">Dec 2025 - Present &middot; Juno Beach, FL</div>
           </div>
           <ul class="role-bullets">
-            <li>Plan and forecast capital allocation for a $71M technology portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units.</li>
-            <li>Built a desktop application with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless tied to the cent, reducing monthly posting from ~30 hours to under 10 minutes.</li>
-            <li>Serve as finance lead on a $48M two-year platform investment: built the cost model, reset cost-to-complete, bridged favorable variance, and sized the approved incremental funding request.</li>
+            <li>Plan and forecast capital allocation for a $72M+ technology portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units.</li>
+            <li>Built a desktop application with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless tied to the cent, cutting monthly posting from ~30 hours to under 10 minutes.</li>
+            <li>Serve as finance lead on a $48M two-year platform investment: built the cost model, reset cost-to-complete to $47.8M, bridged a $2.9M favorable variance, and sized the $33M incremental funding request approved by leadership.</li>
             <li>Reconcile SAP ledger detail against purchase orders and SOW terms each month, identifying $10M+ in misallocated payroll, vendor, milestone, and licensing charges.</li>
-            <li>Mapped 168 applications and portfolio budget lines into 17 proxy products for a product operating model, and automated the 295-row budget and resource-plan build in Python with zero validation errors.</li>
-            <li>Ranked in DevHub's top 50 AI coding tool users company-wide and built a 28-prompt Microsoft Copilot framework plus custom Copilot Studio finance agent.</li>
+            <li>Prepare steering-committee materials for funding and reprioritization decisions; co-built the long-range plan for the energy trading and risk management (ETRM) program (~$4M/month) and structure SOW milestone payments for 175+ internal and contract resources.</li>
+            <li>Mapped 168 applications and portfolio budget lines into 17 products for a product operating model, automated the 295-row 2027 budget and resource-plan build in Python with zero validation errors, and ranked in DevHub's top 50 AI coding tool users company-wide.</li>
           </ul>
         </article>
 
@@ -815,13 +815,16 @@
           <div class="chips">
             <span class="chip">Claude Code</span>
             <span class="chip">GitHub Copilot</span>
+            <span class="chip">ChatGPT Enterprise</span>
+            <span class="chip">Gemini Enterprise</span>
+            <span class="chip">Copilot Studio</span>
             <span class="chip">Python</span>
             <span class="chip">SQL</span>
             <span class="chip">JavaScript / HTML / CSS</span>
             <span class="chip">Swift (macOS)</span>
             <span class="chip">Advanced Excel &amp; VBA</span>
             <span class="chip">Power BI &amp; Tableau</span>
-            <span class="chip">Local LLMs (Ollama)</span>
+            <span class="chip">Ollama &amp; LM Studio</span>
           </div>
         </div>
         <div class="skill-box">
@@ -903,7 +906,7 @@
         },
         {
           match: /scale|portfolio|71m|72m|48m|10m|nextera|finance|capital|forecast|reconcil/i,
-          answer: "Azim plans and forecasts capital allocation for a $71M technology portfolio spanning 70+ projects, 8 managers, and 5 business units at NextEra Energy. He served as finance lead on a $48M two-year platform investment, reconciled SAP ledgers against POs and SOWs to catch $10M+ in misallocated charges, and mapped 168 applications into 17 products for a product operating model."
+          answer: "Azim plans and forecasts capital allocation for a $72M+ technology portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units at NextEra Energy. He served as finance lead on a $48M two-year platform investment (reset cost-to-complete to $47.8M, bridged a $2.9M favorable variance, and sized the $33M approved incremental funding request), reconciled SAP ledgers to catch $10M+ in misallocated charges, and co-built the ~$4M/month ETRM long-range plan."
         },
         {
           match: /project|excel|3d|jobflow|thought|cost|github|open.?source|build|built|hermes/i,
@@ -938,7 +941,7 @@
         const hit = KB.find(item => item.match.test(q));
         const reply = hit
           ? hit.answer
-          : "I can answer questions strictly grounded in Azim's verified portfolio: his $71M portfolio finance work at NextEra Energy, his SAP and Python automation builds, his Populus/EY/InfoServe track record, his open-source projects (Excel 3D, JobFlow OS, What Does a Thought Cost?), or his education and certifications. Try one of the quick buttons above or email azimkhan20002@gmail.com for anything else.";
+          : "I can answer questions strictly grounded in Azim's verified portfolio: his $72M+ portfolio finance work at NextEra Energy, his SAP and Python automation builds, his Populus/EY/InfoServe track record, his open-source projects (Excel 3D, JobFlow OS, What Does a Thought Cost?), or his education and certifications. Try one of the quick buttons above or email azimkhan20002@gmail.com for anything else.";
         setTimeout(() => append(reply, false), 140);
       }
 
