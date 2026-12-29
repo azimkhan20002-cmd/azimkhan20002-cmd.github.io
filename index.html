@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://azimkhan20002-cmd.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0B5A3A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -25,7 +25,10 @@
     --muted: #63635F;
     --line: #E6E6E3;
     --band: #F5F5F3;
-    --link: #1B4D7E;
+    --link: #0B6B43;
+    --green: #0B5A3A;
+    --mint: #8FF0BC;
+    --night: #0A131E;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --max: 1080px;
@@ -296,24 +299,6 @@
     color: var(--ink);
     letter-spacing: -0.01em;
   }
-  .ledger-strip {
-    margin-top: 12px;
-    padding: 10px 14px;
-    background: var(--band);
-    border-radius: 6px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    width: fit-content;
-    max-width: 100%;
-  }
-  .ledger-strip span {
-    white-space: nowrap;
-  }
   .role-body ul {
     margin-top: 14px;
     padding-left: 18px;
@@ -428,7 +413,6 @@
       gap: 10px;
       padding: 26px 0;
     }
-    .ledger-strip span { white-space: normal; }
     .two {
       grid-template-columns: 1fr;
       gap: 32px;
@@ -446,8 +430,57 @@
   .edu .edu-item + .edu-item { margin-top: 0; }
   .edu .edu-item strong { font-size: 17px; }
   #skills dl.skills { margin-top: 28px; }
-  .ledger-strip { font-size: 16px; font-weight: 600; }
   @media (max-width: 720px) { .edu { grid-template-columns: 1fr; gap: 20px; margin-top: 22px; } }
+
+  /* Color */
+  header.top { background: var(--green); border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .top .brand, .top nav.links a, .top nav.links a:hover { color: #FFFFFF; }
+  .top .btn { background: #FFFFFF; border-color: #FFFFFF; color: var(--green); }
+  .top .btn:hover { background: var(--mint); border-color: var(--mint); }
+  .intro { background: var(--green); border-bottom: 0; padding: 84px 0 92px; }
+  .intro h1 { color: #FFFFFF; font-size: clamp(54px, 10.5vw, 128px); line-height: .94; }
+  .intro .headline { color: var(--mint); font-size: 20px; margin-top: 28px; }
+  .intro .bio, .intro .meta { color: #E9F6EF; }
+  .intro .btn { background: transparent; border-color: #7FB79C; color: #FFFFFF; height: 44px; padding: 0 20px; }
+  .intro .btn:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--green); }
+  .top a:focus-visible, .intro a:focus-visible, .top button:focus-visible, .lead a:focus-visible, .lead button:focus-visible { outline-color: var(--mint); }
+  .block > .wrap > h2 { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; }
+
+  .money { background: var(--mint); padding: 44px 0 34px; }
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 28px; }
+  .figs button { appearance: none; background: none; border: 0; padding: 8px 0; text-align: left; color: #06351F; font: 500 15px/1.4 var(--sans); cursor: pointer; }
+  .figs b { display: block; font: 600 clamp(42px, 5.6vw, 66px)/1 var(--serif); letter-spacing: -.035em; white-space: nowrap; }
+  .figs span { display: block; margin-top: 8px; max-width: 22ch; }
+  .figs button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .money p { margin-top: 18px; font-size: 14.5px; color: #0B4A2E; }
+  .role-body li { border-radius: 6px; transition: background-color 500ms ease, box-shadow 500ms ease; scroll-margin-top: 130px; }
+  .role-body li.lit { background: #CDF8E0; box-shadow: 0 0 0 8px #CDF8E0; }
+
+  .lead { margin-top: 34px; background: var(--night); color: #D5DEE9; overflow: hidden; overflow: clip; }
+  .lead .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 40px; align-items: center; padding: 44px 0; }
+  .lead h3 { color: #FFFFFF; font: 600 clamp(46px, 5.4vw, 68px)/1 var(--serif); letter-spacing: -.03em; }
+  .lead p { margin-top: 16px; font-size: 17px; line-height: 1.55; }
+  .lead-links { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; }
+  .lead-links a:not(.btn) { color: var(--mint); padding: 10px 0; }
+  .lead .btn { background: var(--mint); border-color: var(--mint); color: #06351F; height: 46px; padding: 0 22px; font-size: 16px; font-weight: 600; }
+  .lead .btn:hover { background: #FFFFFF; border-color: #FFFFFF; }
+  .lead-film { position: relative; margin-right: min(0px, calc((1080px - 100vw) / 2)); }
+  .lead-film video { display: block; width: 100%; height: auto; border-radius: 10px 0 0 10px; }
+  #filmBtn { position: absolute; left: 14px; top: 14px; min-height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid #5C6B80; background: var(--night); color: #FFFFFF; font: 500 14px/1 var(--sans); cursor: pointer; }
+  .lead + .wrap .projects { margin-top: 56px; }
+  @media (max-width: 900px) {
+    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .lead .wrap { grid-template-columns: 1fr; gap: 26px; padding: 36px 0 0; }
+    .lead-film { margin-inline: calc(50% - 50vw); }
+    .lead-film video { border-radius: 0; }
+  }
+  @media (max-width: 720px) {
+    .intro { padding: 52px 0 58px; }
+    .intro .headline { font-size: 18px; margin-top: 20px; }
+    .lead + .wrap .projects { margin-top: 40px; }
+    #filmBtn { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .role-body li { transition: none; } }
 
   /* Clean Black-and-White PDF Resume Print View */
   @media print {
@@ -463,13 +496,16 @@
     #projects .projects,
     #projects .feature,
     #projects .lede,
-    .ledger-strip,
+    .money,
+    .lead,
     footer,
     .project .shot {
       display: none !important;
     }
     .wrap { width: 100%; }
+    .intro .headline, .intro .bio, .intro .meta, .intro h1 { color: #111111; }
     .intro {
+      background: none;
       padding: 0 0 8pt;
       border-bottom: 1pt solid #111111;
     }
@@ -624,6 +660,18 @@
     </div>
   </section>
 
+  <section class="money" aria-label="The numbers behind my work">
+    <div class="wrap">
+      <div class="figs">
+        <button type="button" data-to="m-plan"><b>$82M</b><span>2027 portfolio I plan and forecast</span></button>
+        <button type="button" data-to="m-lead"><b>$48M</b><span>platform investment I lead finance on</span></button>
+        <button type="button" data-to="m-catch"><b>$10M+</b><span>in misallocated charges caught</span></button>
+        <button type="button" data-to="m-close"><b>30 hrs</b><span>of monthly posting, now under 10 minutes</span></button>
+      </div>
+      <p>Tap a number to see the work behind it.</p>
+    </div>
+  </section>
+
   <section class="block" id="experience">
     <div class="wrap">
       <h2>Experience</h2>
@@ -636,16 +684,11 @@
           </div>
           <div class="role-body">
             <h3>Financial Analyst, Portfolio Finance and Capital Planning</h3>
-            <p class="ledger-strip">
-              <span>$82M 2027 portfolio &middot; 102 projects &middot; 7 BUs</span>
-              <span>30 hrs to &lt;10 min SAP close</span>
-              <span>$48M platform lead &middot; $10M+ recovered</span>
-            </p>
             <ul>
-              <li>Plan and forecast capital allocation for an $82M 2027 portfolio spanning 102 projects, 8 portfolio managers, and 7 business units.</li>
-              <li>Built a local desktop app with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless totals tie to the cent, cutting monthly posting from about 30 hours to under 10 minutes.</li>
-              <li>Serve as finance lead on a $48M, two-year platform investment: built the cost model, reset cost-to-complete to $47.8M, bridged a $2.9M favorable variance, and sized the $33M incremental funding request approved by leadership.</li>
-              <li>Reconcile SAP ledger detail to purchase orders and SOW terms each month, catching $10M+ in misallocated payroll, vendor, milestone, and licensing charges.</li>
+              <li id="m-plan">Plan and forecast capital allocation for an $82M 2027 portfolio spanning 102 projects, 8 portfolio managers, and 7 business units.</li>
+              <li id="m-close">Built a local desktop app with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless totals tie to the cent, cutting monthly posting from about 30 hours to under 10 minutes.</li>
+              <li id="m-lead">Serve as finance lead on a $48M, two-year platform investment: built the cost model, reset cost-to-complete to $47.8M, bridged a $2.9M favorable variance, and sized the $33M incremental funding request approved by leadership.</li>
+              <li id="m-catch">Reconcile SAP ledger detail to purchase orders and SOW terms each month, catching $10M+ in misallocated payroll, vendor, milestone, and licensing charges.</li>
               <li>Prepare steering-committee materials for funding, reprioritization, and cancellation decisions; co-built the roughly $4M per month long-range plan for the energy trading and risk management (ETRM) program.</li>
               <li>Structure vendor payments against SOW milestones and rate cards for 175+ internal and contract resources; run accruals, reclassifications, and PO closures with Accounts Payable, and audit monthly time coding for 70+ employees and 50+ contingent workers.</li>
               <li>Mapped 168 applications and every project and budget line in the portfolio into 17 products for a product operating model, and automated the 295-row 2027 budget and resource-plan build in Python with zero validation errors.</li>
@@ -710,37 +753,43 @@
     <div class="wrap">
       <h2>Projects</h2>
       <p class="lede">Finance and AI projects I build outside of work.</p>
-      <p class="print-projects">The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Event Horizon (black hole simulation in the browser, github.com/azimkhan20002-cmd/event-horizon).</p>
+      <p class="print-projects">Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Event Horizon (black hole simulation in the browser, github.com/azimkhan20002-cmd/event-horizon).</p>
 
-      <article class="project feature">
-        <a class="shot" href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">
-          <img src="img/price-of-ai.jpg" width="1200" height="800" alt="The Price of AI: a 3D chart of AI prices falling from September 2023 to December 2026, styled as a grocery store">
-        </a>
-        <div>
+    </div>
+
+    <!-- Excel 3D always stays first. -->
+    <article class="lead">
+      <div class="wrap">
+        <div class="lead-text">
+          <h3>Excel 3D</h3>
+          <p>A spreadsheet you can walk around. Change one input and watch linked LBO and DCF models move, with beams that show how the formulas connect.</p>
+          <div class="lead-links">
+            <a class="btn" href="https://azimkhan20002-cmd.github.io/excel-3d/" target="_blank" rel="noopener noreferrer">Try it live</a>
+            <a href="https://github.com/azimkhan20002-cmd/excel-3d/releases" target="_blank" rel="noopener noreferrer">Mac and Windows apps</a>
+            <a href="https://claude.ai/artifact/7kWphSzAoCdku7uyiS9Aw4" target="_blank" rel="noopener noreferrer">Walkthrough</a>
+            <a href="https://github.com/azimkhan20002-cmd/excel-3d" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </div>
+        <div class="lead-film">
+          <video id="film" muted loop playsinline preload="none" poster="img/excel-3d-poster.jpg" width="1280" height="800" aria-label="Excel 3D: cells rise as blocks, beams trace a formula, and three sheets stack in 3D"></video>
+          <button type="button" id="filmBtn">Play</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="wrap">
+      <div class="projects">
+        <article class="project">
+          <a class="shot" href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">
+            <img src="img/price-of-ai.jpg" width="1200" height="800" alt="The Price of AI: a 3D chart of AI prices falling from September 2023 to December 2026, styled as a grocery store">
+          </a>
           <h3>The Price of AI</h3>
-          <p>How long until the best AI costs 90% less? About 7 months. A 3D grocery store built from 40 months of real prices across 233 AI models, with a button that checks them against today's list.</p>
+          <p>How long until the best AI costs 90% less? About 7 months. A 3D grocery store built from 40 months of real prices.</p>
           <p class="tags">JavaScript, Python · Web</p>
           <div class="plinks">
             <a href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
             <a href="https://github.com/azimkhan20002-cmd/price-of-ai" target="_blank" rel="noopener noreferrer">Source</a>
             <a href="https://app.joinhandshake.com/ai-showcase/projects/4021353" target="_blank" rel="noopener noreferrer">On Handshake</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="projects">
-        <article class="project">
-          <a class="shot" href="https://azimkhan20002-cmd.github.io/excel-3d/" target="_blank" rel="noopener noreferrer">
-            <img src="img/excel-3d.jpg" width="1200" height="800" alt="Excel 3D showing three linked LBO sheets stacked in 3D beside a synchronized 2D grid">
-          </a>
-          <h3>Excel 3D</h3>
-          <p>A spreadsheet in 3D. Linked LBO and DCF models, with beams that show how formulas connect across sheets.</p>
-          <p class="tags">JavaScript · Web, Mac and Windows</p>
-          <div class="plinks">
-            <a href="https://azimkhan20002-cmd.github.io/excel-3d/" target="_blank" rel="noopener noreferrer">Live demo</a>
-            <a href="https://claude.ai/artifact/7kWphSzAoCdku7uyiS9Aw4" target="_blank" rel="noopener noreferrer">Walkthrough</a>
-            <a href="https://github.com/azimkhan20002-cmd/excel-3d" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/azimkhan20002-cmd/excel-3d/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           </div>
         </article>
 
@@ -829,5 +878,26 @@
   </div>
 </footer>
 
+<script>
+// Money figures jump to the resume line they come from
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+let litTimer
+document.querySelectorAll('.figs button').forEach(b => b.onclick = () => {
+  const li = document.getElementById(b.dataset.to)
+  document.querySelectorAll('li.lit').forEach(x => x.classList.remove('lit'))
+  li.classList.add('lit')
+  li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' })
+  clearTimeout(litTimer)
+  litTimer = setTimeout(() => li.classList.remove('lit'), 5000)
+})
+// Excel 3D clip: loads and plays only while it is on screen
+const film = document.getElementById('film'), filmBtn = document.getElementById('filmBtn')
+let stopped = calm
+function run(on) { if (on) { if (!film.src) film.src = 'img/excel-3d.mp4'; film.play().catch(() => {}) } else film.pause() }
+film.onplay = () => filmBtn.textContent = 'Pause'
+film.onpause = () => filmBtn.textContent = 'Play'
+filmBtn.onclick = () => { stopped = !film.paused; run(film.paused) }
+new IntersectionObserver(e => { if (!stopped) run(e[e.length - 1].isIntersecting) }, { threshold: .25 }).observe(film)
+</script>
 </body>
 </html>
