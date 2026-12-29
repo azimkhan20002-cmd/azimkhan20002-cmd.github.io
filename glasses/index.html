@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How my glasses talk to my Mac | Azim Pathan</title>
+<meta name="description" content="An interactive look at how smart glasses, a phone and a Mac work together to answer a question.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How my glasses talk to my Mac">
+<meta property="og:description" content="Tap, talk, and read the answer on the lens. Follow one question from start to finish.">
+<meta property="og:image" content="https://azimkhan20002-cmd.github.io/img/glasses.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://azimkhan20002-cmd.github.io/glasses/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#141413; --body:#33322E; --muted:#63635F; --line:#E6E6E3; --link:#1B4D7E; --frame:#1A1C1B; --glass:#0A130D; --lit:#7DF5A0;
+    --serif:"Source Serif 4",Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#fff; color:var(--body); font:400 16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  html { overflow-x:clip; }
+  h1,h2,p { margin:0; }
+  a { color:var(--link); }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--link); outline-offset:3px; }
+  .wrap { width:min(100% - 48px,1080px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { height:60px; display:flex; align-items:center; }
+  header a { color:var(--ink); text-decoration:none; font-weight:600; padding:10px 0; }
+  .intro { padding:46px 0 26px; }
+  h1 { font:600 clamp(36px,5.6vw,64px)/1.02 var(--serif); letter-spacing:-.03em; color:var(--ink); }
+  .intro p { margin-top:14px; max-width:54ch; font-size:18px; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+  .tabs button { min-height:44px; padding:0 18px; border-radius:22px; border:1px solid #CFCFCB; background:#fff; font-weight:500; font-size:15px; }
+  .tabs button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; }
+
+  /* The glasses: one whole lens, the second runs off the page */
+  .stage { overflow:hidden; margin-inline:calc(50% - 50vw); padding-left:calc(50vw - 50%); }
+  .glasses { position:relative; margin-top:30px; display:flex; align-items:flex-start; width:max-content; }
+  .lens { position:relative; flex:none; width:clamp(440px,60vh,640px); aspect-ratio:1.86; background:var(--glass); border:15px solid var(--frame); border-radius:19% 19% 27% 27% / 31% 31% 47% 47%; container-type:inline-size; }
+  .lens::before { content:""; position:absolute; left:-44px; top:15%; width:36px; height:15%; background:var(--frame); border-radius:7px 0 0 7px; }
+  .lens.two::before { display:none; }
+  .bridge { flex:none; width:92px; height:78px; margin:62px -5px 0; border-top:16px solid var(--frame); border-radius:50% 50% 0 0 / 74% 74% 0 0; }
+  .show { position:absolute; inset:13% 11% 15%; color:var(--lit); font-size:5.1cqw; line-height:1.34; font-weight:500; letter-spacing:.005em; white-space:pre-line; display:flex; flex-direction:column; justify-content:center; }
+  .lens.two .show { opacity:.92; }
+  .show small { display:block; font-size:.7em; opacity:.78; margin-bottom:.35em; }
+  .show .pick { display:flex; gap:12px; margin-top:.6em; }
+  .show .pick button { min-height:44px; padding:0 .8em; background:transparent; border:2px solid var(--lit); border-radius:8px; color:var(--lit); font-weight:600; font-size:.86em; }
+  .show .pick button:hover { background:var(--lit); color:var(--glass); }
+  .bars { display:flex; align-items:center; gap:1.2cqw; height:15cqw; margin-bottom:.3em; }
+  .bars i { width:1.5cqw; height:100%; border-radius:1cqw; background:var(--lit); transform:scaleY(.18); animation:talk 900ms ease-in-out infinite alternate; }
+  @keyframes talk { to { transform:scaleY(var(--h)); } }
+
+  .chain { display:block; width:100%; height:auto; margin-top:30px; overflow:visible; }
+  .chain .wire { stroke:#CDCDC8; stroke-width:3; fill:none; stroke-dasharray:2 9; stroke-linecap:round; }
+  .chain .node path,.chain .node rect,.chain .node circle { stroke:#92928D; stroke-width:4; fill:#fff; stroke-linejoin:round; stroke-linecap:round; transition:stroke 180ms ease-out; }
+  .chain .node text { font:600 21px var(--sans); fill:#63635F; text-anchor:middle; }
+  .chain .node.on path,.chain .node.on rect,.chain .node.on circle { stroke:var(--ink); }
+  .chain .node.on .fill { fill:var(--lit); }
+  .chain .node.on text { fill:var(--ink); }
+  #pulse { fill:#16A34A; }
+
+  .tell { margin-top:26px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:start; padding-bottom:56px; }
+  .tell h2 { font:600 30px/1.15 var(--serif); letter-spacing:-.02em; color:var(--ink); }
+  .tell p { margin-top:8px; font-size:17.5px; max-width:56ch; min-height:3.1em; }
+  .ctrl { display:flex; gap:8px; }
+  .ctrl button { min-height:46px; min-width:46px; padding:0 16px; border-radius:8px; border:1px solid #CFCFCB; background:#fff; font-weight:600; }
+  .ctrl #play { background:var(--ink); border-color:var(--ink); color:#fff; min-width:98px; }
+  .ctrl button:disabled { opacity:.35; cursor:default; }
+  .count { margin-top:10px; font-size:14px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+
+  .more { border-top:1px solid var(--line); padding:44px 0 60px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; }
+  .more h2 { font:600 25px/1.2 var(--serif); color:var(--ink); letter-spacing:-.015em; }
+  .more p,.more ul { margin:12px 0 0; }
+  .more ul { padding-left:19px; }
+  .more li + li { margin-top:6px; }
+
+  @media (max-width:760px) {
+    .wrap { width:min(100% - 36px,1080px); }
+    .intro { padding:30px 0 20px; }
+    .intro p { font-size:16.5px; }
+    .tabs { gap:6px; flex-wrap:nowrap; }
+    .tabs button { padding:0 4px; font-size:13.5px; flex:1 1 auto; white-space:nowrap; }
+    .glasses { margin-top:20px; }
+    .lens { width:calc(100vw - 58px); border-width:10px; }
+    .lens::before { left:-26px; width:18px; }
+    .bridge { width:44px; height:44px; margin:30px -4px 0; border-top-width:10px; }
+    .show { inset:11% 9% 13%; font-size:5.5cqw; line-height:1.3; }
+    .show .pick { gap:8px; }
+    .chain { margin-top:18px; }
+    .chain .node text { font-size:34px; }
+    .tell { grid-template-columns:1fr; gap:14px; margin-top:14px; padding-bottom:44px; }
+    .tell h2 { font-size:25px; } .tell p { font-size:16.5px; min-height:4.7em; }
+    .ctrl #play { flex:1; }
+    .count { text-align:left; }
+    .more { grid-template-columns:1fr; gap:32px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .bars i { animation:none; transform:scaleY(var(--h)); } }
+
+  /* Poster used for the project picture */
+  .cover { width:1200px; height:800px; overflow:hidden; }
+  .cover header,.cover .tabs,.cover .tell,.cover .more,.cover .intro p { display:none; }
+  .cover .intro { padding:58px 0 14px; } .cover h1 { font-size:76px; }
+  .cover .lens { width:700px; } .cover .chain { margin-top:44px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../#projects">&larr; Azim Pathan</a></div></header>
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <h1>How my glasses talk to my Mac</h1>
+      <p>I tap my glasses and ask a question. An AI assistant running on my Mac at home sends the answer to the lens.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Pick an example">
+      <button data-s="ask" aria-pressed="true">Ask a question</button>
+      <button data-s="remind" aria-pressed="false">Get a reminder</button>
+      <button data-s="approve" aria-pressed="false">Say yes or no</button>
+    </div>
+    <div class="stage"><div class="glasses">
+      <div class="lens"><div class="show" id="show"></div></div>
+      <div class="bridge"></div>
+      <div class="lens two" aria-hidden="true"><div class="show" id="show2"></div></div>
+    </div></div>
+    <svg class="chain" viewBox="0 0 1080 190" role="img" aria-label="Glasses connect to an iPhone, which connects to a Mac at home">
+      <path class="wire" d="M212 72H468"/><path class="wire" d="M592 72H828"/>
+      <circle id="pulse" r="11" cy="72" cx="-40"/>
+      <g class="node" data-n="glasses"><path class="fill" d="M34 48h62q6 0 6 7l-3 26q-3 18-22 18H56q-19 0-22-18l-4-26q0-7 4-7Z"/><path class="fill" d="M130 48h62q5 0 5 7l-4 26q-3 18-22 18h-21q-19 0-22-18l-3-26q0-7 5-7Z"/><path d="M102 62q12-10 24 0" style="fill:none"/><text x="114" y="158">Glasses</text></g>
+      <g class="node" data-n="phone"><rect class="fill" x="500" y="14" width="60" height="112" rx="12"/><path d="M520 27h20"/><text x="530" y="158">iPhone</text></g>
+      <g class="node" data-n="mac"><rect class="fill" x="872" y="22" width="148" height="92" rx="9"/><path d="M850 122h192"/><text x="946" y="158">Mac at home</text></g>
+    </svg>
+    <div class="tell">
+      <div aria-live="polite"><h2 id="title"></h2><p id="text"></p></div>
+      <div>
+        <div class="ctrl"><button id="prev" aria-label="Previous step">&larr;</button><button id="play">Pause</button><button id="next" aria-label="Next step">&rarr;</button></div>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+    <noscript><p>I tap the glasses and talk. The sound goes to my iPhone, then over an encrypted link to my Mac at home. My assistant works out the answer, and it appears on the lens.</p></noscript>
+    <div class="more">
+      <div>
+        <h2>Small details</h2>
+        <ul>
+          <li>One question can be up to 8 seconds long.</li>
+          <li>The lens shows the first 400 characters of an answer.</li>
+          <li>These glasses have no camera and no speaker. Everything is text.</li>
+          <li>The messages on this page are made-up examples.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who made what</h2>
+        <p>The glasses are the Even G2. The link is <a href="https://github.com/100yenadmin/glasses-platform">Hermes Glasses</a>, an open-source plugin by 100yenadmin for <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a> by Nous Research. I set it up on my own Mac and phone, and made this page with AI to show how it works.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches
+const cover=new URLSearchParams(location.search).has('cover')
+document.body.classList.toggle('cover',cover)
+const X={glasses:212,phone:530,mac:850}
+const Q='What\u2019s on my calendar tomorrow?'
+const bars='<div class="bars">'+[.4,.8,.55,1,.7,.95,.5,.85,.35].map((h,i)=>`<i style="--h:${h};animation-delay:${-i*130}ms"></i>`).join('')+'</div>'
+const S={
+  ask:[
+    {on:['glasses'],html:bars+'Listening',t:'I tap the glasses and talk',p:`\u201c${Q}\u201d The microphone is built into the frame.`},
+    {go:['glasses','phone'],on:['glasses','phone'],say:'Sending',t:'My phone passes it on',p:'The sound goes to an app on my iPhone over Bluetooth.'},
+    {go:['phone','mac'],on:['phone','mac'],say:'Sending',t:'It travels to my Mac at home',p:'The link is encrypted. My Mac only answers a device that has the right key.'},
+    {on:['mac'],small:Q,say:'Thinking',t:'My assistant works out the answer',p:'Hermes runs on my Mac. It turns the sound into words, asks an AI model, and can use tools like a calendar.'},
+    {go:['mac','glasses'],on:['glasses'],small:'Tomorrow',type:'9:30  Budget review\n1:00  Lunch with Sam\n7:00  Dinner with Mom and Dad',t:'The answer appears on the lens',p:'It writes itself in as it arrives. My phone stays in my pocket.'}],
+  remind:[
+    {on:['mac'],say:'',t:'The time comes up on my Mac',p:'Earlier I asked for a reminder. My Mac has been keeping track.'},
+    {go:['mac','glasses'],on:['mac','phone'],say:'',t:'It goes out through my phone',p:'If the glasses are off, the reminder waits. It arrives when they reconnect.'},
+    {on:['glasses'],small:'Reminder',type:'Call Mom before dinner.',t:'It shows up in front of me',p:'It\u2019s there when I look up, with no phone to check.'}],
+  approve:[
+    {on:['mac'],say:'',t:'My assistant wants to delete a file',p:'Some actions are hard to undo, so it has to ask me first.'},
+    {go:['mac','glasses'],on:['glasses'],ask:1,t:'It asks me on the lens',p:'Try it. Tap an answer on the lens above.'},
+    {go:['glasses','mac'],on:['mac'],result:1,t:'My Mac does what I said',p:'My answer counts for that one request only.'}]
+}
+let s='ask',i=0,playing=!still&&!cover,timer,typer,frame,choice='Allow once'
+// Only fixed strings from S are ever passed in here, never visitor input.
+function lens(h){ $('show').innerHTML=h; $('show2').innerHTML=h.replace(/<button/g,'<button tabindex="-1" disabled') }
+function pulse(go){
+  cancelAnimationFrame(frame); const c=$('pulse')
+  if(!go||still||cover){ c.setAttribute('cx',-40); c.style.opacity=0; return }
+  const a=X[go[0]],b=X[go[1]],ms=Math.abs(b-a)>400?1500:1000,t0=performance.now(); c.style.opacity=1
+  ;(function run(t){ const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-(2-2*k)**2/2
+    c.setAttribute('cx',a+(b-a)*e); if(k<1) frame=requestAnimationFrame(run); else c.style.opacity=0 })(t0)
+}
+function draw(){
+  clearTimeout(timer); clearInterval(typer)
+  const st=S[s][i],small=st.small?`<small>${st.small}</small>`:''
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',st.on.includes(n.dataset.n)))
+  $('title').textContent=st.t; $('text').textContent=st.p; $('count').textContent=`Step ${i+1} of ${S[s].length}`
+  $('prev').disabled=!i; $('next').disabled=i===S[s].length-1
+  pulse(st.go)
+  let hold=4200
+  if(st.html) lens(st.html)
+  else if(st.ask){ lens('<small>Hermes wants to delete</small>old-notes.txt<div class="pick"><button data-c="Allow once">Allow once</button><button data-c="Deny">Deny</button></div>'); playing=false }
+  else if(st.result) lens(choice==='Deny'?'<small>Denied</small>Nothing was deleted.':'<small>Allowed once</small>old-notes.txt is deleted.')
+  else if(st.type){
+    if(still||cover) lens(small+st.type)
+    else { let n=0; lens(small); const wait=st.go?1300:200,t0=Date.now()
+      typer=setInterval(()=>{ n=Math.floor((Date.now()-t0-wait)/38); if(n<1) return; lens(small+st.type.slice(0,n)); if(n>=st.type.length) clearInterval(typer) },60) }
+  } else lens(small+(st.say||''))
+  const last=i===S[s].length-1
+  if(last) playing=false
+  $('play').textContent=playing?'Pause':last?'Replay':'Play'
+  if(playing) timer=setTimeout(()=>{ i++; draw() },hold)
+}
+$('play').onclick=()=>{ if(playing) playing=false; else { playing=true; if(i===S[s].length-1) i=0; else if(S[s][i].ask) i++ } draw() }
+$('prev').onclick=()=>{ playing=false; i--; draw() }
+$('next').onclick=()=>{ playing=false; i++; draw() }
+$('show').onclick=e=>{ const b=e.target.closest('[data-c]'); if(b){ choice=b.dataset.c; i++; draw(); $('play').focus({preventScroll:true}) } }
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ s=b.dataset.s; i=0; playing=!still
+  document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw() })
+if(cover){ i=4; draw(); document.querySelectorAll('.node').forEach(n=>n.classList.add('on')) } else draw()
+</script>
+</body>
+</html>

@@ -243,6 +243,7 @@
   .feature .tags { font-size: 14px; }
   .feature .plinks { font-size: 15.5px; margin-top: 16px; }
   .feature + .projects { margin-top: 52px; }
+  .feature.last { margin-top: 52px; }
   .plinks a { padding: 6px 0; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) {
@@ -708,7 +709,7 @@
   <section class="block" id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="lede">Finance and AI tools I build outside of work. The code is public on GitHub.</p>
+      <p class="lede">Finance and AI projects I build outside of work.</p>
       <p class="print-projects">The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Event Horizon (black hole simulation in the browser, github.com/azimkhan20002-cmd/event-horizon).</p>
 
       <article class="project feature">
@@ -783,6 +784,20 @@
           </div>
         </article>
       </div>
+
+      <article class="project feature last">
+        <a class="shot" href="glasses/">
+          <img src="img/glasses.jpg" width="1200" height="800" alt="Smart glasses showing a calendar on the lens, connected to an iPhone and a Mac">
+        </a>
+        <div>
+          <h3>How my glasses talk to my Mac</h3>
+          <p>I tap my smart glasses, ask a question, and read the answer on the lens. Follow one question from start to finish, and answer one yourself.</p>
+          <p class="tags">My setup, using open-source software · Web</p>
+          <div class="plinks">
+            <a href="glasses/">See how it works</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
