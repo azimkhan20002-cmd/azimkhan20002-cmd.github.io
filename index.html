@@ -183,8 +183,8 @@
   .projects {
     margin-top: 30px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
   }
   .project {
     display: flex;
@@ -248,17 +248,6 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .project .shot img { transition: none; }
-  }
-  .also {
-    margin-top: 28px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    font-size: 14.5px;
-    color: var(--muted);
-  }
-  .also strong {
-    color: var(--ink);
-    font-weight: 600;
   }
 
   /* Experience: Executive Two-Column CV */
@@ -466,7 +455,6 @@
     #projects .projects,
     #projects .feature,
     #projects .lede,
-    .also,
     .ledger-strip,
     footer,
     .project .shot {
@@ -590,7 +578,7 @@
     <div class="wrap">
       <h1>Azim Pathan</h1>
       <p class="headline">Financial Analyst at NextEra Energy | Capital Planning and Portfolio Finance</p>
-      <p class="bio">I manage forecasting, ledger reconciliation, and capital planning across a $72M+ technology portfolio at NextEra Energy. Outside of work, I build open-source web and desktop software for 3D financial modeling, AI unit economics, and local-first workflows.</p>
+      <p class="bio">I manage forecasting, ledger reconciliation, and capital planning across a $71M technology portfolio at NextEra Energy. Outside of work, I build open-source web and desktop software for 3D financial modeling, AI unit economics, and local-first workflows.</p>
       <p class="meta">
         <span>West Palm Beach, FL</span>
         <span class="print-only">azimkhan20002@gmail.com</span>
@@ -609,7 +597,7 @@
     <div class="wrap">
       <h2>Projects</h2>
       <p class="lede">Finance and AI tools I build outside of work. The code is public on GitHub.</p>
-      <p class="print-projects">The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Hermes G2 (wearable web entry point, github.com/azimkhan20002-cmd/hermes-g2).</p>
+      <p class="print-projects">The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Event Horizon (black hole simulation in the browser, github.com/azimkhan20002-cmd/event-horizon).</p>
 
       <article class="project feature">
         <a class="shot" href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">
@@ -622,6 +610,7 @@
           <div class="plinks">
             <a href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
             <a href="https://github.com/azimkhan20002-cmd/price-of-ai" target="_blank" rel="noopener noreferrer">Source</a>
+            <a href="https://app.joinhandshake.com/ai-showcase/projects/4021353" target="_blank" rel="noopener noreferrer">On Handshake</a>
           </div>
         </div>
       </article>
@@ -668,9 +657,20 @@
             <a href="https://github.com/azimkhan20002-cmd/jobflow/releases" target="_blank" rel="noopener noreferrer">Desktop apps</a>
           </div>
         </article>
-      </div>
 
-      <p class="also"><strong>Also on GitHub:</strong> <a href="https://github.com/azimkhan20002-cmd/hermes-g2" target="_blank" rel="noopener noreferrer">Hermes G2</a>, a lightweight web entry point for personal AI workflows on Even G2 smart glasses.</p>
+        <article class="project">
+          <a class="shot" href="https://azimkhan20002-cmd.github.io/event-horizon/" target="_blank" rel="noopener noreferrer">
+            <img src="img/event-horizon.jpg" width="1200" height="800" alt="Event Horizon: a black hole made of red and white specks with light bending around it">
+          </a>
+          <h3>Event Horizon</h3>
+          <p>A black hole in your browser. Type something and watch it get pulled in. Built for fun.</p>
+          <p class="tags">Blood, JavaScript · Web</p>
+          <div class="plinks">
+            <a href="https://azimkhan20002-cmd.github.io/event-horizon/" target="_blank" rel="noopener noreferrer">Open it</a>
+            <a href="https://github.com/azimkhan20002-cmd/event-horizon" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -687,12 +687,12 @@
           <div class="role-body">
             <h3>Financial Analyst, Portfolio Finance and Capital Planning</h3>
             <p class="ledger-strip">
-              <span>$72M+ portfolio &middot; 70+ projects &middot; 5 BUs</span>
+              <span>$71M portfolio &middot; 70+ projects &middot; 5 BUs</span>
               <span>30 hrs to &lt;10 min SAP close</span>
               <span>$48M platform lead &middot; $10M+ recovered</span>
             </p>
             <ul>
-              <li>Plan and forecast capital allocation for a $72M+ portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units.</li>
+              <li>Plan and forecast capital allocation for a $71M portfolio spanning 70+ projects, 8 portfolio managers, and 5 business units.</li>
               <li>Built a local desktop app with Claude Code and GitHub Copilot that posts 100,000+ rows of SAP actuals, audits every row, and blocks posting unless totals tie to the cent, cutting monthly posting from about 30 hours to under 10 minutes.</li>
               <li>Serve as finance lead on a $48M, two-year platform investment: built the cost model, reset cost-to-complete to $47.8M, bridged a $2.9M favorable variance, and sized the $33M incremental funding request approved by leadership.</li>
               <li>Reconcile SAP ledger detail to purchase orders and SOW terms each month, catching $10M+ in misallocated payroll, vendor, milestone, and licensing charges.</li>
