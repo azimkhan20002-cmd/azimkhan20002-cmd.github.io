@@ -53,9 +53,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.2vw,60px);l
 /* the lens view */
 .look{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;margin-top:6px}
 .g2{width:100%;height:auto;display:block}
-.g2 .frame{fill:var(--glass);stroke:#7b8088;stroke-width:13;stroke-linejoin:round}
-.g2 .bridge{fill:none;stroke:#7b8088;stroke-width:13;stroke-linecap:round}
-.g2 .hinge{fill:#9a9fa7}
+.g2 .frame{fill:var(--glass);stroke:var(--cream);stroke-width:2.6;stroke-linejoin:round}
+.g2 .arms{fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round}
 .g2 .disp{fill:var(--hud);opacity:0;transition:opacity .3s;filter:drop-shadow(0 0 10px rgba(90,255,160,.8))}
 .g2.lit .disp{opacity:.85}
 .g2 .lead{fill:none;stroke:var(--hud);stroke-width:1.6;stroke-dasharray:3 6;opacity:.7}
@@ -154,16 +153,15 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,6.2vw,60px);l
   </div>
 
   <div class="look">
-    <svg class="g2" id="g2" viewBox="0 0 900 270" role="img" aria-label="Even G2 glasses seen from the front, with the display lit in both lenses">
-      <rect class="disp" x="222" y="114" width="106" height="44" rx="8"/>
-      <rect class="disp" x="572" y="114" width="106" height="44" rx="8"/>
+    <svg class="g2" id="g2" viewBox="0 0 900 250" role="img" aria-label="Even G2 glasses seen from the front, with the display lit in both lenses">
+      <rect class="disp" x="213" y="100" width="110" height="46" rx="8"/>
+      <rect class="disp" x="603" y="100" width="110" height="46" rx="8"/>
       <g class="frame">
-        <path d="M240 58 H310 Q370 58 370 118 V128 Q370 218 275 218 Q180 218 180 128 V118 Q180 58 240 58Z"/>
-        <path d="M660 58 H590 Q530 58 530 118 V128 Q530 218 625 218 Q720 218 720 128 V118 Q720 58 660 58Z"/>
+        <path d="M150 60 h210 a26 26 0 0 1 26 26 v52 a62 62 0 0 1 -62 62 h-138 a62 62 0 0 1 -62 -62 v-52 a26 26 0 0 1 26 -26z"/>
+        <path d="M540 60 h210 a26 26 0 0 1 26 26 v52 a62 62 0 0 1 -62 62 h-138 a62 62 0 0 1 -62 -62 v-52 a26 26 0 0 1 26 -26z"/>
       </g>
-      <path class="bridge" d="M374 98 Q450 82 526 98"/>
-      <rect class="hinge" x="148" y="82" width="30" height="22" rx="5"/><rect class="hinge" x="722" y="82" width="30" height="22" rx="5"/>
-      <path class="lead" d="M678 136 H900"/>
+      <g class="arms"><path d="M386 92 q64 -30 128 0"/><path d="M98 78 l-70 -16"/><path d="M802 78 l70 -16"/></g>
+      <path class="lead" d="M713 123 H900"/>
     </svg>
     <div class="panel"><span class="cap">On the lens</span><div class="hud" id="hud" aria-live="polite"></div></div>
   </div>
