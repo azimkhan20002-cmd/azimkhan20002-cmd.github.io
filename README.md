@@ -6,5 +6,5 @@ Live site: https://azimkhan20002-cmd.github.io/
 
 ## Highlights
 - Zero external frameworks or build tools; plain static HTML and CSS.
-- Uncropped 3:2 previews of open-source projects (Excel 3D, What Does a Thought Cost?, JobFlow OS, and Hermes G2).
+- Uncropped 3:2 previews of projects (The Price of AI, Excel 3D, What Does a Thought Cost?, JobFlow OS, and Hermes G2).
 - Recruiter-ready `@media print` stylesheet for exporting a clean black-and-white PDF resume without private phone or street address details.

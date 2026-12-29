@@ -12,23 +12,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://azimkhan20002-cmd.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF9F6;
+    --bg: #FFFFFF;
     --card: #FFFFFF;
     --ink: #141413;
     --body: #33322E;
-    --muted: #68665E;
-    --line: #E4E1D8;
-    --band: #F3F1EA;
+    --muted: #63635F;
+    --line: #E6E6E3;
+    --band: #F5F5F3;
     --link: #1B4D7E;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --max: 1060px;
+    --max: 1080px;
   }
 
   * { box-sizing: border-box; }
@@ -61,7 +61,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(250, 249, 246, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: saturate(140%) blur(8px);
     -webkit-backdrop-filter: saturate(140%) blur(8px);
     border-bottom: 1px solid var(--line);
@@ -125,16 +125,16 @@
 
   /* Intro */
   .intro {
-    padding: 68px 0 54px;
+    padding: 92px 0 76px;
     border-bottom: 1px solid var(--line);
   }
   .intro h1 {
-    font: 600 clamp(40px, 5vw, 54px)/1.06 var(--serif);
-    letter-spacing: -0.02em;
+    font: 600 clamp(46px, 7vw, 80px)/1 var(--serif);
+    letter-spacing: -0.03em;
   }
   .intro .headline {
-    margin-top: 12px;
-    font-size: 18.5px;
+    margin-top: 20px;
+    font-size: 19px;
     font-weight: 500;
     color: var(--ink);
     letter-spacing: -0.005em;
@@ -163,14 +163,14 @@
 
   /* Section Base */
   section.block {
-    padding: 60px 0;
+    padding: 76px 0;
     border-bottom: 1px solid var(--line);
   }
   section.block:last-of-type {
     border-bottom: 1px solid var(--line);
   }
   .block > .wrap > h2 {
-    font: 600 29px/1.2 var(--serif);
+    font: 600 36px/1.15 var(--serif);
     letter-spacing: -0.015em;
   }
   .block .lede {
@@ -230,6 +230,24 @@
     gap: 4px 14px;
     font-size: 14px;
     font-weight: 500;
+  }
+  .feature {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .feature h3 { margin-top: 0; font: 600 32px/1.12 var(--serif); letter-spacing: -0.02em; }
+  .feature p { font-size: 16.5px; line-height: 1.58; margin-top: 12px; }
+  .feature .tags { font-size: 14px; }
+  .feature .plinks { font-size: 15.5px; margin-top: 16px; }
+  .feature + .projects { margin-top: 52px; }
+  .plinks a { padding: 6px 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .project .shot img { transition: none; }
   }
   .also {
     margin-top: 28px;
@@ -292,7 +310,7 @@
     margin-top: 12px;
     padding: 10px 14px;
     background: var(--band);
-    border-left: 2px solid var(--ink);
+    border-radius: 6px;
     font-size: 13.5px;
     line-height: 1.5;
     color: var(--ink);
@@ -397,8 +415,7 @@
   /* Responsive */
   @media (max-width: 900px) {
     .projects {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
     .role {
       grid-template-columns: 190px minmax(0, 1fr);
@@ -407,9 +424,13 @@
   }
 
   @media (max-width: 720px) {
+    .feature { grid-template-columns: 1fr; gap: 18px; margin-top: 26px; }
+    .feature h3 { font-size: 28px; }
+    .feature + .projects { margin-top: 40px; }
+    .plinks a { padding: 10px 0; }
     .wrap { width: min(100% - 36px, var(--max)); }
     nav.links a.navtext { display: none; }
-    .intro { padding: 48px 0 40px; }
+    .intro { padding: 52px 0 46px; }
     section.block { padding: 44px 0; }
     .projects { grid-template-columns: 1fr; gap: 34px; }
     .role {
@@ -443,6 +464,7 @@
     header.top,
     .intro .actions,
     #projects .projects,
+    #projects .feature,
     #projects .lede,
     .also,
     .ledger-strip,
@@ -579,7 +601,6 @@
         <a class="btn btn--ghost" href="mailto:azimkhan20002@gmail.com">Email</a>
         <a class="btn btn--ghost" href="https://linkedin.com/in/azimipathan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="btn btn--ghost" href="https://github.com/azimkhan20002-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
     </div>
   </section>
@@ -587,8 +608,23 @@
   <section class="block" id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="lede">Open-source financial modeling and workflow software built outside of work.</p>
-      <p class="print-projects">Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Hermes G2 (wearable web entry point, github.com/azimkhan20002-cmd/hermes-g2).</p>
+      <p class="lede">Finance and AI tools I build outside of work. The code is public on GitHub.</p>
+      <p class="print-projects">The Price of AI (40 months of real AI model prices as an interactive dashboard, github.com/azimkhan20002-cmd/price-of-ai), Excel 3D (3D spreadsheet with linked LBO and DCF models, github.com/azimkhan20002-cmd/excel-3d), What Does a Thought Cost? (interactive AI unit-economics simulator, what-does-a-thought-cost.vercel.app), JobFlow OS (local-first career workspace, github.com/azimkhan20002-cmd/jobflow), and Hermes G2 (wearable web entry point, github.com/azimkhan20002-cmd/hermes-g2).</p>
+
+      <article class="project feature">
+        <a class="shot" href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">
+          <img src="img/price-of-ai.jpg" width="1200" height="800" alt="The Price of AI: a 3D chart of AI prices falling from September 2023 to December 2026, styled as a grocery store">
+        </a>
+        <div>
+          <h3>The Price of AI</h3>
+          <p>How long until the best AI costs 90% less? About 7 months. A 3D grocery store built from 40 months of real prices across 233 AI models, with a button that checks them against today's list.</p>
+          <p class="tags">JavaScript, Python · Web</p>
+          <div class="plinks">
+            <a href="https://azimkhan20002-cmd.github.io/price-of-ai/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
+            <a href="https://github.com/azimkhan20002-cmd/price-of-ai" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </div>
+      </article>
 
       <div class="projects">
         <article class="project">
@@ -596,7 +632,7 @@
             <img src="img/excel-3d.jpg" width="1200" height="800" alt="Excel 3D showing three linked LBO sheets stacked in 3D beside a synchronized 2D grid">
           </a>
           <h3>Excel 3D</h3>
-          <p>9,788 lines of plain JavaScript, HTML, and CSS. Five 3D view modes, linked LBO and DCF models, precedent and dependent formula beams across sheets, and Windows Excel shortcuts.</p>
+          <p>A spreadsheet in 3D. Linked LBO and DCF models, with beams that show how formulas connect across sheets.</p>
           <p class="tags">JavaScript · Web, Mac and Windows</p>
           <div class="plinks">
             <a href="https://azimkhan20002-cmd.github.io/excel-3d/" target="_blank" rel="noopener noreferrer">Live demo</a>
@@ -611,7 +647,7 @@
             <img src="img/thought-cost.jpg" width="1200" height="800" alt="What Does a Thought Cost home page with the guided tour and unit-economics lab">
           </a>
           <h3>What Does a Thought Cost?</h3>
-          <p>Interactive AI unit-economics simulator tracing a prompt from input/output token ratios, prompt caching, and GPU rental to a live SaaS monthly P&amp;L, waterfall, and breakeven model.</p>
+          <p>Follow one AI prompt from tokens and GPU rental to a full monthly P&amp;L and breakeven.</p>
           <p class="tags">JavaScript · Web</p>
           <div class="plinks">
             <a href="https://what-does-a-thought-cost.vercel.app/" target="_blank" rel="noopener noreferrer">Live simulator</a>
@@ -624,7 +660,7 @@
             <img src="img/jobflow.jpg" width="1200" height="800" alt="JobFlow OS dashboard with pipeline funnel and weekly application velocity chart">
           </a>
           <h3>JobFlow OS</h3>
-          <p>Local-first workspace combining live role feeds, transparent 0-100% skill scoring, a six-stage pipeline board, outreach templates, and timed interview prep with zero backend or accounts.</p>
+          <p>A private job-search workspace. Live roles, skill match scores, a pipeline board and interview prep, with no account.</p>
           <p class="tags">JavaScript, Swift · Web, Mac and Windows</p>
           <div class="plinks">
             <a href="https://azimkhan20002-cmd.github.io/jobflow/" target="_blank" rel="noopener noreferrer">Live demo</a>
